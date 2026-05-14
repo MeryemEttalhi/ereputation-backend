@@ -5,3 +5,6 @@ class ExpiredOTPError(Exception): pass
 class UserNotFoundError(Exception): pass
 class EmailNotVerifiedError(Exception): pass
 class EmailSendError(Exception): pass
+class InvalidCredentialsError(Exception): pass
+class AccountNotActiveError(Exception): pass
+class OTPAlreadyUsedError(Exception): pass
