@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ereputation-backend-prod
+    ports:
+      - "8000:8000"
+    env_file:
+      - envs/.env.prod
+    depends_on:
+      - mongo
+      - redis
+    restart: always
+
+  mongo:
+    image: mongo:7.0
+    container_name: ereputation-mongo-prod
+    expose:
+      - "27017"
+    volumes:
+      - mongo_data_prod:/data/db
+    restart: always
+
+  redis:
+    image: redis:7.0
+    container_name: ereputation-redis-prod
+    expose:
+      - "6379"
+    restart: always
+
+volumes:
+  mongo_data_prod:

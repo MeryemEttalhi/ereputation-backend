@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ereputation-backend-dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - envs/.env.dev
+    command: uvicorn app.Main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - mongo
+      - redis
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7.0
+    container_name: ereputation-mongo-dev
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data_dev:/data/db
+
+  redis:
+    image: redis:7.0
+    container_name: ereputation-redis-dev
+    ports:
+      - "6379:6379"
+
+volumes:
+  mongo_data_dev:

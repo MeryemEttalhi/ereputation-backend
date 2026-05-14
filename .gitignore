@@ -6,6 +6,7 @@ venv/
 
 # Environment
 .env
+envs/
 
 # Docker
 *.log

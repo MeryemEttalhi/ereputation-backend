@@ -1,6 +1,6 @@
 fastapi==0.115.0
 uvicorn==0.30.6
-pydantic==2.8.2
+pydantic[email]==2.8.2
 pymongo==4.8.0
 motor==3.5.1
 python-dotenv==1.0.1
@@ -12,3 +12,5 @@ APScheduler==3.10.4
 google-auth==2.34.0
 google-auth-oauthlib==1.2.1
 requests==2.32.3
+redis==5.0.8
+fastapi-mail==1.4.1
