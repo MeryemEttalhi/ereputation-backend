@@ -8,3 +8,5 @@ class EmailSendError(Exception): pass
 class InvalidCredentialsError(Exception): pass
 class AccountNotActiveError(Exception): pass
 class OTPAlreadyUsedError(Exception): pass
+class StoreNotFoundError(Exception): pass
+class ReviewNotFoundError(Exception): pass
