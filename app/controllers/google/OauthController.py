@@ -17,7 +17,8 @@ from app.services.google.OauthService import (
     fetch_google_userinfo,
     SCOPES,
 )
-from app.services.google.BusinessProfileService import fetch_business_accounts
+from app.services.google.GoogleHttpClient import GoogleHttpClient
+from app.services.google.AccountService import fetch_business_accounts
 from app.dto.google.OauthDto import OauthConsentUrlResponse, OauthCallbackResponse, ConnectedAccount
 
 logger = logging.getLogger(__name__)
@@ -60,7 +61,7 @@ class OauthController:
 
         # ── 4. Fetch Business Profile accounts ────────────────────────────────
         try:
-            accounts = await fetch_business_accounts(token_data["access_token"])
+            accounts = await fetch_business_accounts(GoogleHttpClient(token_data["access_token"]))
         except GoogleAPIError as e:
             raise google_error_response(GoogleErrorCode.GOOGLE_API_ERROR, 502, str(e))
 
